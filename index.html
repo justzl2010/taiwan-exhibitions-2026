@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>台灣 2026 展覽館指南｜北中南（含台南、雲林、嘉義）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0,0,0,0.06);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.11);
+      --north: #2563eb;
+      --north-bg: #eff6ff;
+      --north-light: #dbeafe;
+      --central: #7c3aed;
+      --central-bg: #f5f3ff;
+      --central-light: #ede9fe;
+      --south: #059669;
+      --south-bg: #ecfdf5;
+      --south-light: #d1fae5;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f3460 100%);
+      color: white;
+      padding: 52px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before { content:''; position:absolute; width:280px; height:280px; border-radius:50%; background:rgba(37,99,235,0.12); top:-70px; right:-50px; }
+    .hero::after  { content:''; position:absolute; width:200px; height:200px; border-radius:50%; background:rgba(124,58,237,0.1); bottom:-50px; left:-40px; }
+    .hero-tag {
+      display:inline-block; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+      color:#93c5fd; font-size:12.5px; font-weight:700; letter-spacing:2px;
+      padding:5px 16px; border-radius:100px; margin-bottom:14px;
+    }
+    .hero h1 { font-size:clamp(26px,5vw,44px); font-weight:800; letter-spacing:-0.5px; line-height:1.2; }
+    .hero h1 em { color:#60a5fa; font-style:normal; }
+    .hero p { margin-top:10px; color:rgba(255,255,255,0.58); font-size:15px; max-width:520px; margin-left:auto; margin-right:auto; }
+    .hero-stats { display:flex; justify-content:center; gap:36px; margin-top:24px; flex-wrap:wrap; }
+    .stat-num { font-size:26px; font-weight:800; color:#60a5fa; }
+    .stat-lbl { font-size:11.5px; color:rgba(255,255,255,0.48); margin-top:2px; }
+
+    /* TABS */
+    .tabs-wrap { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+    .tabs { max-width:1140px; margin:0 auto; padding:0 20px; display:flex; gap:2px; overflow-x:auto; }
+    .tab-btn {
+      padding:13px 20px; font-size:14px; font-weight:700; border:none; background:none;
+      cursor:pointer; color:var(--text-muted); border-bottom:3px solid transparent;
+      transition:all 0.2s; white-space:nowrap; display:flex; align-items:center; gap:6px;
+    }
+    .tab-btn:hover { color:var(--text); }
+    .tab-btn.active-all     { color:#f59e0b;       border-bottom-color:#f59e0b; }
+    .tab-btn.active-north   { color:var(--north);  border-bottom-color:var(--north); }
+    .tab-btn.active-central { color:var(--central);border-bottom-color:var(--central); }
+    .tab-btn.active-south   { color:var(--south);  border-bottom-color:var(--south); }
+    .tc { font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:100px; }
+    .tab-btn.active-all     .tc { background:#fef3c7; color:#b45309; }
+    .tab-btn.active-north   .tc { background:var(--north-light);   color:var(--north); }
+    .tab-btn.active-central .tc { background:var(--central-light); color:var(--central); }
+    .tab-btn.active-south   .tc { background:var(--south-light);   color:var(--south); }
+
+    /* MAIN */
+    .main { max-width:1140px; margin:0 auto; padding:28px 20px 60px; }
+
+    /* REGION */
+    .region-section { margin-bottom:44px; }
+    .region-section.hidden { display:none; }
+    .region-header { display:flex; align-items:center; gap:10px; margin-bottom:18px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+    .rdot { width:13px; height:13px; border-radius:50%; flex-shrink:0; }
+    .rtitle { font-size:19px; font-weight:800; }
+    .rsub { font-size:12.5px; color:var(--text-muted); margin-left:2px; }
+    .rpill { font-size:11px; font-weight:700; padding:3px 10px; border-radius:100px; margin-left:auto; }
+
+    .north-region .rdot,.north-region .rtitle { color:var(--north); }
+    .north-region .rdot { background:var(--north); }
+    .north-region .rpill { background:var(--north-light); color:var(--north); }
+    .north-region .region-header { border-bottom-color:#bfdbfe; }
+
+    .central-region .rdot,.central-region .rtitle { color:var(--central); }
+    .central-region .rdot { background:var(--central); }
+    .central-region .rpill { background:var(--central-light); color:var(--central); }
+    .central-region .region-header { border-bottom-color:#ddd6fe; }
+
+    .south-region .rdot,.south-region .rtitle { color:var(--south); }
+    .south-region .rdot { background:var(--south); }
+    .south-region .rpill { background:var(--south-light); color:var(--south); }
+    .south-region .region-header { border-bottom-color:#a7f3d0; }
+
+    /* VENUE GRID */
+    .venue-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(500px,1fr)); gap:18px; }
+    @media(max-width:620px){ .venue-grid{ grid-template-columns:1fr; } }
+
+    .venue-card { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow 0.2s; }
+    .venue-card:hover { box-shadow:var(--shadow-hover); }
+
+    .venue-head { padding:14px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+    .vicon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+    .vinfo { flex:1; min-width:0; }
+    .vname { font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vaddr { font-size:11.5px; color:var(--text-muted); margin-top:2px; }
+    .vsite { display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:7px; text-decoration:none; transition:opacity 0.15s; flex-shrink:0; }
+    .vsite:hover { opacity:0.72; }
+
+    .north-venue .vicon  { background:var(--north-bg); }
+    .north-venue .vsite  { background:var(--north-light); color:var(--north); }
+    .central-venue .vicon{ background:var(--central-bg); }
+    .central-venue .vsite{ background:var(--central-light); color:var(--central); }
+    .south-venue .vicon  { background:var(--south-bg); }
+    .south-venue .vsite  { background:var(--south-light); color:var(--south); }
+
+    /* EXPO ROWS */
+    .expo-list { padding:2px 0; }
+    .expo-row { display:flex; align-items:flex-start; gap:8px; padding:10px 18px; border-bottom:1px solid var(--border); transition:background 0.12s; }
+    .expo-row:last-child { border-bottom:none; }
+    .expo-row:hover { background:#fafbfc; }
+    .expo-row.tbd { opacity:0.65; }
+
+    .edate { min-width:96px; font-size:11.5px; font-weight:600; color:var(--text-muted); line-height:1.45; flex-shrink:0; padding-top:1px; }
+    .edate .em { font-size:10.5px; letter-spacing:0.2px; }
+    .edate .ed { color:var(--text); font-size:12px; }
+
+    .emain { flex:1; min-width:0; }
+    .ename { font-size:13.5px; font-weight:700; line-height:1.35; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .enote { font-size:11.5px; color:var(--text-muted); margin-top:3px; line-height:1.4; }
+
+    .eactions { display:flex; gap:5px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; padding-top:1px; }
+    .ebtn { display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; padding:4px 9px; border-radius:6px; text-decoration:none; transition:opacity 0.15s; white-space:nowrap; }
+    .ebtn:hover { opacity:0.72; }
+    .btn-site { background:#f1f5f9; color:#475569; }
+    .btn-reg  { background:#fef3c7; color:#b45309; }
+
+    /* STATUS */
+    .sdot { width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0; margin-bottom:1px; }
+    .s-on { background:#22c55e; box-shadow:0 0 0 2px #dcfce7; }
+    .s-up { background:#3b82f6; }
+    .s-en { background:#cbd5e1; }
+    .slbl { font-size:10px; font-weight:800; padding:2px 7px; border-radius:100px; }
+    .sl-on { background:#dcfce7; color:#15803d; }
+    .sl-up { background:#dbeafe; color:#1d4ed8; }
+    .sl-en { background:#f1f5f9; color:#94a3b8; }
+    .sl-tbd{ background:#fef9c3; color:#854d0e; }
+
+    /* TYPE BADGES */
+    .tbdg { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:100px; }
+
+    footer { text-align:center; padding:22px; font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border); background:var(--white); }
+    footer a { color:var(--text-muted); }
+    .note-bar { background:#fffbeb; border-bottom:1px solid #fde68a; padding:8px 20px; text-align:center; font-size:12px; color:#92400e; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">🏛 2026 展覽館完整指南</div>
+  <h1>台灣 <em>2026</em> 主要展覽館｜北中南</h1>
+  <p>依北、中、南整理 11 大展覽場館、50+ 場已公布展覽，含台南、雲林、嘉義，附官網與報名連結</p>
+  <div class="hero-stats">
+    <div><div class="stat-num">11</div><div class="stat-lbl">主要場館</div></div>
+    <div><div class="stat-num">50+</div><div class="stat-lbl">已公布展覽</div></div>
+    <div><div class="stat-num">3</div><div class="stat-lbl">涵蓋地區</div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active-all"     onclick="switchTab('all',this)">🗺 全部 <span class="tc">11</span></button>
+    <button class="tab-btn"                onclick="switchTab('north',this)">🔵 北部 <span class="tc">5</span></button>
+    <button class="tab-btn"                onclick="switchTab('central',this)">🟣 中部 <span class="tc">2</span></button>
+    <button class="tab-btn"                onclick="switchTab('south',this)">🟢 南部 <span class="tc">4</span></button>
+  </div>
+</div>
+
+<div class="note-bar">⚠️ 資料更新：2026年5月 ／ 展覽狀態依今日自動判斷 ／ 實際日期、票價與報名方式請以各主辦單位最新公告為準</div>
+
+<div class="main">
+
+  <!-- ═══ 北部 ═══ -->
+  <div class="region-section north-region" id="region-north">
+    <div class="region-header">
+      <div class="rdot"></div>
+      <div><div class="rtitle">北部地區</div><div class="rsub">台北市・新北市・基隆</div></div>
+      <span class="rpill">5 個場館</span>
+    </div>
+    <div class="venue-grid" id="north-venues"></div>
+  </div>
+
+  <!-- ═══ 中部 ═══ -->
+  <div class="region-section central-region" id="region-central">
+    <div class="region-header">
+      <div class="rdot"></div>
+      <div><div class="rtitle">中部地區</div><div class="rsub">台中市・彰化・南投</div></div>
+      <span class="rpill">2 個場館</span>
+    </div>
+    <div class="venue-grid" id="central-venues"></div>
+  </div>
+
+  <!-- ═══ 南部 ═══ -->
+  <div class="region-section south-region" id="region-south">
+    <div class="region-header">
+      <div class="rdot"></div>
+      <div><div class="rtitle">南部地區</div><div class="rsub">高雄市・台南市・嘉義縣市・雲林縣・屏東</div></div>
+      <span class="rpill">4 個場館</span>
+    </div>
+    <div class="venue-grid" id="south-venues"></div>
+  </div>
+
+</div>
+
+<footer>
+  資料來源：
+  <a href="https://www.tainex.com.tw" target="_blank">南港展覽館</a>、
+  <a href="https://www.twtc.com.tw" target="_blank">台北世貿中心</a>、
+  <a href="https://www.kecc.com.tw" target="_blank">高雄展覽館</a>、
+  <a href="https://icctainan.com" target="_blank">大臺南會展中心</a>、
+  <a href="https://www.tc-iec.com" target="_blank">台中國際展覽館</a>、
+  <a href="https://www.ticec.com.tw" target="_blank">台中國際會展中心</a>、
+  <a href="https://www.chiayi.gov.tw" target="_blank">嘉義市政府</a>、
+  <a href="https://tour.yunlin.gov.tw" target="_blank">慢遊雲林</a>、
+  <a href="https://www.taiwantradeshows.com.tw" target="_blank">臺灣國際專業展</a>、
+  <a href="https://www.chanchao.com.tw" target="_blank">展昭展覽</a> 等各主辦單位官網
+</footer>
+
+<script>
+const today = new Date();
+
+const TYPES = {
+  "文化書展":  ["#fffbeb","#b45309"],
+  "藝術":      ["#f5f3ff","#7c3aed"],
+  "科技":      ["#ecfeff","#0891b2"],
+  "動漫":      ["#fdf2f8","#db2777"],
+  "設計":      ["#fff7ed","#ea580c"],
+  "食品":      ["#f0fdf4","#16a34a"],
+  "旅遊":      ["#e0f2fe","#0284c7"],
+  "工業":      ["#f1f5f9","#475569"],
+  "醫療":      ["#fce7f3","#9d174d"],
+  "生活寵物":  ["#fef3c7","#d97706"],
+  "戶外運動":  ["#f7fee7","#65a30d"],
+  "建材":      ["#fef2f2","#b91c1c"],
+  "水環境":    ["#e0f2fe","#0369a1"],
+  "禮品設計":  ["#fdf4ff","#a21caf"],
+  "農業科技":  ["#f0fdf4","#15803d"],
+  "生活":      ["#fff7ed","#c2410c"],
+  "文化節慶":  ["#fdf2f8","#9d174d"],
+  "五金工業":  ["#fafaf9","#57534e"],
+};
+
+function getStatus(start, end) {
+  if (!start || start === "9999-99-99") return { dot:"s-en", lbl:"sl-tbd", text:"日期待公布" };
+  const s = new Date(start), e = new Date(end || start);
+  if (today > e) return { dot:"s-en", lbl:"sl-en", text:"已結束" };
+  if (today >= s) return { dot:"s-on", lbl:"sl-on", text:"展覽中" };
+  return { dot:"s-up", lbl:"sl-up", text:"即將開展" };
+}
+
+function fmtDate(s, e) {
+  if (!s || s === "9999-99-99") return '<div class="ed">日期待公布</div>';
+  const [sy,sm,sd] = s.split("-"), [ey,em,ed] = (e||s).split("-");
+  if (sy===ey && sm===em) return `<div class="em">${sy}/${sm}</div><div class="ed">${sd}–${ed} 日</div>`;
+  return `<div class="ed">${sy}/${sm}/${sd}</div><div class="em">至 ${ey}/${em}/${ed}</div>`;
+}
+
+function tbadge(type) {
+  const [bg,c] = TYPES[type] || ["#f1f5f9","#475569"];
+  return `<span class="tbdg" style="background:${bg};color:${c}">${type}</span>`;
+}
+
+function expoRow(ex) {
+  const st = getStatus(ex.s, ex.e);
+  const isTbd = !ex.s || ex.s === "9999-99-99";
+  const site = ex.url  ? `<a class="ebtn btn-site" href="${ex.url}"  target="_blank">🔗 官網</a>` : '';
+  const reg  = ex.reg  ? `<a class="ebtn btn-reg"  href="${ex.reg}"  target="_blank">📝 報名</a>` : '';
+  return `
+    <div class="expo-row${isTbd?' tbd':''}">
+      <div class="edate">${fmtDate(ex.s, ex.e)}</div>
+      <div class="emain">
+        <div class="ename">
+          <span class="sdot ${st.dot}"></span>
+          ${ex.name}
+          ${tbadge(ex.t)}
+          <span class="slbl ${st.lbl}">${st.text}</span>
+        </div>
+        ${ex.note ? `<div class="enote">${ex.note}</div>` : ''}
+      </div>
+      <div class="eactions">${site}${reg}</div>
+    </div>`;
+}
+
+function venueCard(v, cls) {
+  const sorted = [...v.expos].sort((a,b) => {
+    const as = a.s||"9999-99-99", bs = b.s||"9999-99-99";
+    return as.localeCompare(bs);
+  });
+  return `
+    <div class="venue-card ${cls}-venue">
+      <div class="venue-head">
+        <div class="vicon">${v.icon}</div>
+        <div class="vinfo">
+          <div class="vname">${v.name}</div>
+          <div class="vaddr">📍 ${v.addr}</div>
+        </div>
+        ${v.site ? `<a class="vsite" href="${v.site}" target="_blank">官方網站 →</a>` : ''}
+      </div>
+      <div class="expo-list">${sorted.map(expoRow).join('')}</div>
+    </div>`;
+}
+
+// ════════════════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════════════════
+const venues = {
+  north: [
+    {
+      icon:"🏢", name:"台北世界貿易中心 (TWTC)",
+      addr:"台北市信義區信義路五段5號",
+      site:"https://www.twtc.com.tw",
+      expos:[
+        { name:"第34屆台北國際書展",          t:"文化書展", s:"2026-02-03", e:"2026-02-08",
+          note:"主題國泰國「閱讀泰精彩」，世貿一館",
+          url:"https://www.tibe.org.tw/", reg:"https://tour.ibon.com.tw/event/693a608b8afd191e1f6e5864" },
+        { name:"台北旅展 TPTE 2026",           t:"旅遊",    s:"2026-04-10", e:"2026-04-13",
+          note:"旅遊業＋台灣國際伴手禮展同期，世貿一館",
+          url:"https://www.tpte.tw/", reg:"https://www.tpte.tw/" },
+        { name:"DG Taiwan 台灣國際創意禮品文具展",t:"禮品設計",s:"2026-04-16", e:"2026-04-19",
+          note:"亞洲指標性 B2B 禮品設計展，世貿一館",
+          url:"https://www.dgtaiwan.com/", reg:"https://www.dgtaiwan.com/zh-tw/visitor/index.html" },
+        { name:"台灣國際建築‧建材‧廚具空間設計展",t:"建材",  s:"2026-05-01", e:"2026-05-04",
+          note:"上聯展覽主辦，世貿一館",
+          url:"https://house-fair.top-link.com.tw/", reg:"https://house-fair.top-link.com.tw/" },
+        { name:"台北國際觀光博覽會 TTE 2026",   t:"旅遊",   s:"2026-05-22", e:"2026-05-25",
+          note:"旅遊業年度盛會，世貿一館",
+          url:"https://www.tte.tw/", reg:"https://www.tte.tw/" },
+        { name:"台灣醫療暨健康照護展 MEDICAL TAIWAN",t:"醫療",s:"2026-06-25", e:"2026-06-27",
+          note:"AI 醫療與智慧長照科技，09:30–17:30，世貿一館",
+          url:"https://www.medicaltaiwan.com.tw/zh-tw/index.html", reg:"https://www.medicaltaiwan.com.tw/zh-tw/menu/7eb43b97fcb8aed7d0636733c6861689/info.html" },
+        { name:"第17屆台北國際茶文化陶瓷展",     t:"食品",   s:"2026-08-21", e:"2026-08-24",
+          note:"茶藝文化與陶瓷工藝，世貿一館",
+          url:"https://tea-fair.top-link.com.tw/", reg:"https://tea-fair.top-link.com.tw/" },
+        { name:"2026 資訊月",                   t:"科技",   s:"2026-11-12", e:"2026-11-15",
+          note:"台灣最大消費電子年度盛會，世貿一館",
+          url:"https://www.itmonth.tw/", reg:null },
+      ]
+    },
+    {
+      icon:"🏭", name:"台北南港展覽館（1館 ＆ 2館）",
+      addr:"台北市南港區經貿二路2號（1館）/ 展覽路1號（2館）",
+      site:"https://www.tainex.com.tw",
+      expos:[
+        { name:"台北國際自行車展 TAIPEI CYCLE 2026", t:"戶外運動", s:"2026-03-25", e:"2026-03-28",
+          note:"電動輔助自行車、零組件，南港1館＋2館",
+          url:"https://www.taipeicycle.com.tw/zh-tw/index.html", reg:"https://www.taipeicycle.com.tw/zh-tw/index.html" },
+        { name:"台北 AMPA 汽機車零配件展",          t:"工業",     s:"2026-04-14", e:"2026-04-17",
+          note:"同期舉辦台北國際車用電子展，南港1館",
+          url:"https://www.taipeiampa.com.tw/zh-tw/index.html", reg:"https://www.taipeiampa.com.tw/zh-tw/menu/DC1E60E13AEB290ED0636733C6861689/info.html" },
+        { name:"新一代設計展 YODEX 2026",           t:"設計",     s:"2026-05-21", e:"2026-05-25",
+          note:"全台最大學生設計展，南港1館 1F ＆ 4F",
+          url:"https://yodex.com.tw/", reg:"https://yodex.com.tw/" },
+        { name:"COMPUTEX TAIPEI 2026",              t:"科技",     s:"2026-06-02", e:"2026-06-05",
+          note:"主題「AI Together」，南港1館＋2館＋世貿一館＋TICC",
+          url:"https://www.computextaipei.com.tw/zh-tw/index.html", reg:"https://www.computexonline.com.tw/" },
+        { name:"台北國際食品系列展（5展聯合）",      t:"食品",     s:"2026-06-24", e:"2026-06-27",
+          note:"食品展＋加工機械＋生技製藥＋包裝工業＋飯店設備，世貿一館＋南港1、2館",
+          url:"https://www.foodtaipei.com.tw/zh-tw/index.html", reg:"https://www.foodtaipei.com.tw/zh-tw/index.html" },
+        { name:"台北寵物用品保健品展 2026",         t:"生活寵物", s:"2026-07-03", e:"2026-07-06",
+          note:"揆眾展覽主辦，貓的用品展同期，南港展覽館",
+          url:"https://pets.kje-event.com.tw/", reg:"https://pets.kje-event.com.tw/" },
+        { name:"台灣自動化機械暨智慧服務展",        t:"工業",     s:"2026-08-19", e:"2026-08-22",
+          note:"結合3D列印展、物流識別展，南港一、二館",
+          url:"https://www.chanchao.com.tw/expo.asp", reg:null },
+        { name:"Taiwan Smart Agriweek 臺灣智慧農漁週 2026", t:"農業科技", s:"2026-09-08", e:"2026-09-10",
+          note:"亞洲最大智慧農業 B2B 展，涵蓋農業、水產、畜牧、冷鏈、農食科技，南港1館",
+          url:"https://www.taiwanagriweek.com/en/", reg:"https://www.taiwanagriweek.com/en/article/visitor-registration/" },
+        { name:"2026 台灣戶外用品展",              t:"戶外運動", s:"2026-10-02", e:"2026-10-05",
+          note:"戶外、露營、運動裝備年度大展，南港1館",
+          url:"https://www.chanchao.com.tw/expoDetail.asp?id=TSLG2026", reg:"https://www.chanchao.com.tw/expoDetail.asp?id=TSLG2026" },
+        { name:"台灣國際水週 2026",                t:"水環境",   s:"2026-10-14", e:"2026-10-16",
+          note:"水資源、水處理、淨水科技專業展，南港1館",
+          url:"https://www.taiwanintlwaterweek.com/zh-tw/", reg:"https://www.taiwanintlwaterweek.com/zh-tw/menu/D401147EC3AE6AC9D0636733C6861689/info.html" },
+        { name:"TPCA 台灣電路板產業國際展覽會",    t:"工業",     s:"2026-10-20", e:"2026-10-22",
+          note:"電路板、PCB 產業年度盛事，南港展覽館",
+          url:"https://www.tpcashow.com/", reg:"https://www.tpcashow.com/visitor.asp" },
+        { name:"Taiwan Industry Week 2026（含台灣五金展 THS）", t:"五金工業", s:"2026-10-20", e:"2026-10-22",
+          note:"8展聯合：五金工具、金屬加工、職安、冷凍空調、工程、分包等，450+家參展，南港2館",
+          url:"https://taiwanindustryweek.com.tw/cn/", reg:"https://taiwanindustryweek.com.tw/cn/visitors/taiwan-hardware-show" },
+        { name:"台灣國際茶業博覽會 2026",          t:"食品",     s:"2026-11-13", e:"2026-11-16",
+          note:"各地茶葉產區、茶器、茶食匯集，南港1館",
+          url:"https://www.chanchao.com.tw/tea/", reg:"https://www.chanchao.com.tw/tea/visitor.asp" },
+        { name:"台北國際建材展 TAIPEI BEX 2026",  t:"建材",     s:"2026-12-10", e:"2026-12-13",
+          note:"10:00–18:00（最後一天至16:00），南港1館",
+          url:"https://www.taipeibex.com.tw/zh-tw/index.html", reg:"https://apply.taipeibex.com.tw/registration" },
+      ]
+    },
+    {
+      icon:"🎨", name:"松山文創園區",
+      addr:"台北市信義區光復南路133號",
+      site:"https://www.scp.com.tw/",
+      expos:[
+        { name:"愛麗絲夢遊仙境沉浸特展",          t:"藝術",  s:"2026-05-28", e:"2026-09-13",
+          note:"大型沉浸式互動裝置，橫跨整個夏季",
+          url:"https://www.scp.com.tw/", reg:"https://www.klook.com/zh-TW/event/coureg/1014-taiwan/" },
+        { name:"伊藤潤二恐怖藝術特展",             t:"動漫",  s:"2026-06-19", e:"2026-09-28",
+          note:"《漩渦》《富江》原稿與沉浸裝置，4號倉庫",
+          url:"https://www.scp.com.tw/", reg:null },
+        { name:"台灣國際珍稀茶葉博覽會",           t:"食品",  s:"2026-10-23", e:"2026-10-26",
+          note:"稀珍茶葉、茶藝文化，1號倉庫",
+          url:"https://www.sheng-dong.com.tw/activity/tea", reg:"https://www.sheng-dong.com.tw/activity/tea" },
+      ]
+    },
+    {
+      icon:"🌿", name:"華山1914文創園區",
+      addr:"台北市中正區八德路一段1號",
+      site:"https://www.huashan1914.com/",
+      expos:[
+        { name:"小梅的奇幻冒險特展",              t:"藝術",  s:"2026-02-02", e:"2026-05-31",
+          note:"沉浸式親子互動展，適合全齡",
+          url:"https://www.huashan1914.com/", reg:"https://www.klook.com/zh-TW/event/coureg/1014-taiwan/" },
+      ]
+    },
+    {
+      icon:"🏛", name:"國立歷史博物館",
+      addr:"台北市中正區南海路49號",
+      site:"https://www.nmh.gov.tw/",
+      expos:[
+        { name:"奧地利維也納美景宮珍藏展",         t:"藝術",  s:"2025-12-05", e:"2026-03-22",
+          note:"克林姆、席勒等名家60幅花卉作品首度來台",
+          url:"https://www.nmh.gov.tw/", reg:"https://www.nmh.gov.tw/" },
+        { name:"義大利佛羅倫斯國立考古博物館特展", t:"藝術",  s:"2026-06-18", e:"2026-09-28",
+          note:"古希臘、伊特魯里亞與古羅馬珍貴文物首次來台",
+          url:"https://www.nmh.gov.tw/", reg:"https://www.nmh.gov.tw/" },
+      ]
+    },
+  ],
+
+  central: [
+    {
+      icon:"🏗", name:"台中國際展覽館 (TCIEC)",
+      addr:"台中市烏日區中山路三段1號",
+      site:"https://www.tc-iec.com/",
+      expos:[
+        { name:"2026 台中國際動漫節",            t:"動漫",  s:"2026-04-03", e:"2026-04-06",
+          note:"台中年度最大ACG盛事，Cosplay競賽、展販與活動",
+          url:"https://www.tongli.com.tw/WebPages/events/2026/2026tcca/index.htm", reg:"https://www.tongli.com.tw/WebPages/events/2026/2026tcca/index.htm" },
+        { name:"ATTA 臺中國際旅展 2026",         t:"旅遊",  s:"2026-06-26", e:"2026-06-29",
+          note:"中台灣最大旅遊展，旅行社、飯店、航空業者參展",
+          url:"https://atta.kje-event.com.tw/", reg:"https://atta.kje-event.com.tw/about/" },
+        { name:"臺中國際茶、咖啡暨烘焙展 2026",  t:"食品",  s:"2026-07-10", e:"2026-07-13",
+          note:"中台灣最大茶飲食品展，台中國際展覽館",
+          url:"https://www.tcfb.com.tw/zh-tw/index.html", reg:"https://www.tcfb.com.tw/zh-tw/index.html" },
+      ]
+    },
+    {
+      icon:"🏙", name:"台中國際會展中心 (TICEC)｜新場館",
+      addr:"台中市烏日區高鐵五路161號（台中高鐵站旁）",
+      site:"https://www.ticec.com.tw/",
+      expos:[
+        { name:"TMTS 台灣國際工具機展 2026",          t:"工業",    s:"2026-03-25", e:"2026-03-28",
+          note:"主題「AI-Powered Sustainable Manufacturing」，全台規模最大工具機展",
+          url:"https://www.tmts.tw/en", reg:"https://www.tmts.tw/en" },
+        { name:"台灣國際五金工具博覽會 TiTE × 五金工業展 IHT 2026", t:"五金工業", s:"2026-10-20", e:"2026-10-22",
+          note:"手工具、電動工具、氣動工具、園藝工具、建築五金等，台中水湳國際會展中心",
+          url:"https://www.hardwareexpotw.com/zh-tw/", reg:"https://www.hardwareexpotw.com/zh-tw/" },
+      ]
+    },
+  ],
+
+  south: [
+    {
+      icon:"🌊", name:"高雄展覽館 (KECC)",
+      addr:"高雄市前鎮區成功二路39號",
+      site:"https://www.kecc.com.tw/",
+      expos:[
+        { name:"2026 高雄智慧城市博覽會",            t:"科技",     s:"2026-03-20", e:"2026-03-22",
+          note:"AIoT 與智慧城市應用展，高雄市民憑身分證免費入場",
+          url:"https://smartcity.org.tw/smartcity.php?k=ks", reg:"https://ktcevent.kcg.gov.tw/entry/Home" },
+        { name:"2026 高雄寵物用品保健展",            t:"生活寵物", s:"2026-05-01", e:"2026-05-04",
+          note:"南台灣最大寵物展，貓咪用品展同期",
+          url:"https://www.kecc.com.tw/zh-tw/visitors-exhibition", reg:null },
+        { name:"2026 高雄自動化工業展 & 儀器化工展", t:"工業",     s:"2026-06-03", e:"2026-06-06",
+          note:"南部最大工業展，機械、感測、儀器化工整合",
+          url:"https://www.kecc.com.tw/zh-tw/visitors-exhibition", reg:null },
+        { name:"2026 高雄國際茶、咖啡暨食品展",     t:"食品",     s:"2026-08-07", e:"2026-08-10",
+          note:"南台灣最大食飲展，茶、精品咖啡、烘焙食材，10:00–18:00",
+          url:"https://www.chanchao.com.tw/KTCFS/", reg:"https://www.chanchao.com.tw/KTCFS/" },
+        { name:"2026 高雄國際飯店、餐飲暨烘焙設備展",t:"食品",    s:null, e:null,
+          note:"南台灣飯店餐飲設備年度展，日期待官方公告",
+          url:"https://www.chanchao.com.tw/expoDetail.asp?id=KFBH2026", reg:"https://www.chanchao.com.tw/expoDetail.asp?id=KFBH2026" },
+        { name:"2026 高雄國際酒展",                 t:"食品",     s:null, e:null,
+          note:"台灣南部最大酒類專業展，日期待官方公告",
+          url:"https://www.chanchao.com.tw/expoDetail.asp?id=KWSF2026", reg:"https://www.chanchao.com.tw/expoDetail.asp?id=KWSF2026" },
+      ]
+    },
+    {
+      icon:"🏛", name:"大臺南會展中心 (ICC Tainan)",
+      addr:"台南市安南區長和路二段369號",
+      site:"https://icctainan.com/",
+      expos:[
+        { name:"TAINANPLAS 臺南橡塑膠工業展 2026", t:"工業",     s:"2026-03-18", e:"2026-03-21",
+          note:"南台灣橡塑膠、機械、模具年度大展，10:00–17:00（最終日16:00）",
+          url:"https://www.tainanplas.com.tw/en/index.html", reg:"https://www.tainanplas.com.tw/en/index.html" },
+        { name:"亞洲農業科技展 Asia Agri-Tech 2026",t:"農業科技", s:"2026-05-06", e:"2026-05-08",
+          note:"台灣唯一農業、水產、畜牧 B2B 國際展，09:30–17:00，業界免費入場",
+          url:"https://www.agritechtaiwan.com/", reg:"https://www.agritechtaiwan.com/visit/" },
+        { name:"台南自動化機械暨智慧製造展 2026",   t:"工業",     s:"2026-05-14", e:"2026-05-17",
+          note:"南台灣最大工具機展，工商時報主辦，10:00–17:00（最終日16:00）",
+          url:"https://cec.ctee.com.tw/ctms/", reg:"https://cec.ctee.com.tw/ctms/tn-visitor/" },
+        { name:"台南國際家具暨智慧床墊展",          t:"生活",     s:"2026-05-22", e:"2026-05-25",
+          note:"家具、家電、廚具品牌一站購，免費入場，10:00–18:00",
+          url:"https://icctainan.com/en/whats-on-en-2026/2026-furniture-expo_en/", reg:null },
+        { name:"台南國際禮品暨美食節 2026",         t:"食品",     s:"2026-05-22", e:"2026-05-25",
+          note:"美食文化與禮品嘉年華，一般票 NT$100，10:00–18:00",
+          url:"https://icctainan.com/en/whats-on-en-2026/2026-tainan-international-gift-show-and-food-festival/", reg:null },
+        { name:"Experience Life 空間生活展 2026",  t:"建材",     s:"2026-07-02", e:"2026-07-05",
+          note:"「生活×空間」主題建材設計展，重新定義建材展型態，10:00–18:00",
+          url:"https://icctainan.com/en/whats-on-en-2026/2026-experience-life-en/", reg:null },
+        { name:"第二屆南方人才永續暨智慧轉型展",   t:"科技",     s:null, e:null,
+          note:"整合人才發展與智慧轉型，南部產業重要交流平台，日期待公告",
+          url:"https://seats.tw/", reg:"https://seats.tw/" },
+      ]
+    },
+    {
+      icon:"🌸", name:"嘉義縣市展覽節慶活動",
+      addr:"嘉義市/嘉義縣各展演場館",
+      site:"https://www.chiayi.gov.tw/",
+      expos:[
+        { name:"2026 台灣燈會（嘉義縣）",          t:"文化節慶", s:"2026-03-03", e:"2026-03-15",
+          note:"1座主燈、2副燈、22主題燈區，超過600件展出，嘉義縣政府廣場及縣政特區",
+          url:"https://2026taiwanlanternfestival.org/", reg:null },
+        { name:"2026 嘉義藝術節「綻放」",          t:"藝術",     s:"2026-05-01", e:"2026-05-31",
+          note:"全市藝術節，串聯美術館、檜意森活村等17座地標，含咖啡節、FOCASA馬戲、Pikmin Bloom",
+          url:"https://www.chiayi.gov.tw/News_Content.aspx?n=455&s=934863", reg:null },
+        { name:"第20屆台灣國際農業機械暨資材展（嘉義農機展）", t:"農業科技", s:"2026-05-30", e:"2026-06-01",
+          note:"台灣規模最大農機展，免費入場、免費接駁、免費停車，嘉義縣政府前空地（前燈會場地）",
+          url:"https://www.tiamm.info/", reg:"https://www.tamma.org.tw/exhibit/show.php?itemid=177" },
+        { name:"嘉義市立美術館 當期特展",          t:"藝術",     s:null, e:null,
+          note:"持續更新當期展覽，歡迎至官網查詢最新展覽資訊",
+          url:"https://chiayiartmuseum.chiayi.gov.tw/ExhibitionsListC003100.aspx?appname=Exhibition3110", reg:null },
+        { name:"320+1 嘉義市城市博覽會",           t:"文化節慶", s:"2026-12-12", e:"2026-12-28",
+          note:"建城321年城市盛典，3大展區16檔展覽50+場活動，串聯17座城市地標",
+          url:"https://www.shoppingdesign.com.tw/post/view/12852", reg:null },
+      ]
+    },
+    {
+      icon:"🏮", name:"雲林縣節慶展覽活動",
+      addr:"雲林縣各展區（北港鎮、斗六市等）",
+      site:"https://tour.yunlin.gov.tw/",
+      expos:[
+        { name:"2026 斗六燈會「馳光之翼」",        t:"文化節慶", s:"2026-01-10", e:"2026-03-31",
+          note:"10大主題燈區，純白獨角獸主燈，點燈17:30–21:30，斗六膨鼠森林公園＋太平老街",
+          url:"https://tour.yunlin.gov.tw/", reg:null },
+        { name:"2026 北港燈會「潮光潮」",          t:"文化節慶", s:"2026-02-14", e:"2026-03-08",
+          note:"6大主題10大燈區，日本藝術家杉原信幸主燈，北港糖廠1911好庫文化園區等",
+          url:"https://tour.yunlin.gov.tw/mainssl/modules/MySpace/index.php?sn=yunlin&pg=ZC10402409", reg:null },
+        { name:"第20屆雲林國際農業機械暨資材展",  t:"農業科技", s:null, e:null,
+          note:"每年10月舉辦，雲林高鐵站旁高鐵特區，2026年日期待官方公告",
+          url:"https://www.tamsa-fair.com.tw/", reg:"https://www.tamsa-fair.com.tw/" },
+      ]
+    },
+  ],
+};
+
+// RENDER
+function renderAll() {
+  document.getElementById("north-venues").innerHTML   = venues.north.map(v=>venueCard(v,"north")).join("");
+  document.getElementById("central-venues").innerHTML = venues.central.map(v=>venueCard(v,"central")).join("");
+  document.getElementById("south-venues").innerHTML   = venues.south.map(v=>venueCard(v,"south")).join("");
+}
+
+function switchTab(region, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b=>b.className="tab-btn");
+  btn.className = region==="all" ? "tab-btn active-all"
+                : region==="north" ? "tab-btn active-north"
+                : region==="central" ? "tab-btn active-central"
+                : "tab-btn active-south";
+  ["north","central","south"].forEach(r=>{
+    document.getElementById("region-"+r).classList.toggle("hidden", region!=="all" && region!==r);
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>

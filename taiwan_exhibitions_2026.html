@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣 2026 大型展覽指南</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f8fa;
+      --white: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+      --shadow-hover: 0 8px 28px rgba(0,0,0,0.13);
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+
+      --c-art: #7c3aed;
+      --c-art-bg: #f5f3ff;
+      --c-tech: #0891b2;
+      --c-tech-bg: #ecfeff;
+      --c-anime: #db2777;
+      --c-anime-bg: #fdf2f8;
+      --c-design: #ea580c;
+      --c-design-bg: #fff7ed;
+      --c-food: #16a34a;
+      --c-food-bg: #f0fdf4;
+      --c-culture: #b45309;
+      --c-culture-bg: #fffbeb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(37,99,235,0.18);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(124,58,237,0.15);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 5px 16px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: #60a5fa; }
+    .hero p {
+      margin-top: 14px;
+      color: rgba(255,255,255,0.65);
+      font-size: 16px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    /* ── CONTROLS ── */
+    .controls-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--accent); background: white; }
+
+    select {
+      padding: 9px 32px 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color 0.2s;
+    }
+    select:focus { border-color: var(--accent); background-color: white; }
+
+    .count-badge {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .count-badge strong { color: var(--accent); }
+
+    /* ── GRID ── */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card-top {
+      height: 6px;
+    }
+    .card-body {
+      padding: 20px 22px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .meta-row svg { flex-shrink: 0; color: var(--text-muted); }
+    .meta-row strong { color: var(--text); font-weight: 600; }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-left: 4px;
+    }
+    .status-ongoing { background: #dcfce7; color: #15803d; }
+    .status-upcoming { background: #dbeafe; color: #1d4ed8; }
+    .status-ended   { background: #f1f5f9; color: #94a3b8; }
+
+    /* Type colors */
+    .type-art    { background: var(--c-art-bg);     color: var(--c-art);     }
+    .type-tech   { background: var(--c-tech-bg);    color: var(--c-tech);    }
+    .type-anime  { background: var(--c-anime-bg);   color: var(--c-anime);   }
+    .type-design { background: var(--c-design-bg);  color: var(--c-design);  }
+    .type-food   { background: var(--c-food-bg);    color: var(--c-food);    }
+    .type-culture{ background: var(--c-culture-bg); color: var(--c-culture); }
+
+    .bar-art    { background: var(--c-art); }
+    .bar-tech   { background: var(--c-tech); }
+    .bar-anime  { background: var(--c-anime); }
+    .bar-design { background: var(--c-design); }
+    .bar-food   { background: var(--c-food); }
+    .bar-culture{ background: var(--c-culture); }
+
+    .no-result {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-muted);
+      grid-column: 1/-1;
+    }
+    .no-result svg { margin-bottom: 16px; opacity: 0.3; }
+    .no-result p { font-size: 16px; }
+
+    /* ── LEGEND ── */
+    .legend {
+      max-width: 1200px;
+      margin: 0 auto 0;
+      padding: 0 24px 20px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🗓 2026 展覽指南</div>
+  <h1>台灣 <span>2026</span> 大型展覽</h1>
+  <p>整合全台各地藝術、科技、設計、動漫、食品等年度精選展覽活動</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="total-count">12</div>
+      <div class="stat-label">展覽總數</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">展覽類型</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">涵蓋城市</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="search" placeholder="搜尋展覽名稱或地點…" />
+    </div>
+
+    <select id="region-filter">
+      <option value="">📍 全部地區</option>
+      <option value="台北">台北</option>
+      <option value="台中">台中</option>
+      <option value="高雄">高雄</option>
+    </select>
+
+    <select id="type-filter">
+      <option value="">🏷 全部類型</option>
+      <option value="藝術">藝術</option>
+      <option value="科技">科技</option>
+      <option value="動漫">動漫</option>
+      <option value="設計">設計</option>
+      <option value="食品">食品生活</option>
+      <option value="文化">文化書展</option>
+    </select>
+
+    <select id="sort">
+      <option value="date-asc">🔼 日期由早到晚</option>
+      <option value="date-desc">🔽 日期由晚到早</option>
+      <option value="name">🔤 名稱排序</option>
+    </select>
+
+    <span class="count-badge" id="count-badge">共 <strong>12</strong> 筆</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-art)"></div> 藝術</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-tech)"></div> 科技</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-anime)"></div> 動漫</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-design)"></div> 設計</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-food)"></div> 食品生活</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c-culture)"></div> 文化書展</div>
+</div>
+
+<!-- GRID -->
+<div class="main">
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  資料來源：台北世貿中心、南港展覽館、展昭展覽、台灣國際專業展、各主辦單位官網 ｜ 僅供參考，請以各主辦單位公告為準
+</footer>
+
+<script>
+  const today = new Date();
+
+  const exhibitions = [
+    {
+      id: 1,
+      name: "2026 台北國際書展",
+      type: "文化",
+      region: "台北",
+      venue: "台北世貿一館",
+      startDate: "2026-01-28",
+      endDate: "2026-02-02",
+      desc: "以「閱讀泰精彩」為主題，邀請泰國擔任年度主題國，涵蓋綜合書區、童書區、動漫輕小說區、數位出版等八大書區，是亞洲最重要的書展之一。",
+      icon: "📚"
+    },
+    {
+      id: 2,
+      name: "小梅的奇幻冒險特展",
+      type: "藝術",
+      region: "台北",
+      venue: "華山1914文創園區",
+      startDate: "2026-02-02",
+      endDate: "2026-05-31",
+      desc: "以知名動畫角色為核心，打造沉浸式互動體驗空間，帶領觀眾進入充滿想像的奇幻世界，適合親子共遊。",
+      icon: "🌟"
+    },
+    {
+      id: 3,
+      name: "奧地利維也納美景宮珍藏展",
+      type: "藝術",
+      region: "台北",
+      venue: "國立歷史博物館",
+      startDate: "2025-12-05",
+      endDate: "2026-03-22",
+      desc: "集結克林姆、席勒等名家花卉作品超過 60 幅，為奧地利維也納美景宮博物館珍藏首度大規模來台展出，呈現維也納分離派藝術精髓。",
+      icon: "🎨"
+    },
+    {
+      id: 4,
+      name: "i-Ride 沉浸式展《長安之上》",
+      type: "科技",
+      region: "台北",
+      venue: "i-Ride 飛行劇院",
+      startDate: "2026-03-27",
+      endDate: "2026-06-30",
+      desc: "結合飛行劇場與沉浸式科技，推出《長安之上》與《會飛的清明上河圖》，以 360° 環繞影像與體感震動重現盛唐與北宋風華。",
+      icon: "🚀"
+    },
+    {
+      id: 5,
+      name: "2026 台中國際動漫節",
+      type: "動漫",
+      region: "台中",
+      venue: "台中洲際棒球場周邊展區",
+      startDate: "2026-04-03",
+      endDate: "2026-04-06",
+      desc: "台中年度最大動漫盛事，匯聚日本 ACG 文化、同人創作、Cosplay 活動與知名動漫出版社攤位，每日上午 10 時至下午 6 時開放入場。",
+      icon: "🎮"
+    },
+    {
+      id: 6,
+      name: "新一代設計展",
+      type: "設計",
+      region: "台北",
+      venue: "南港展覽館",
+      startDate: "2026-05-21",
+      endDate: "2026-05-25",
+      desc: "台灣規模最大的學生設計展，匯集全台設計科系年度優秀畢業作品，涵蓋工業設計、視覺傳達、互動設計等多元領域，是設計界年度盛事。",
+      icon: "✏️"
+    },
+    {
+      id: 7,
+      name: "愛麗絲夢遊仙境特展",
+      type: "藝術",
+      region: "台北",
+      venue: "松山文創園區",
+      startDate: "2026-05-28",
+      endDate: "2026-09-13",
+      desc: "以經典童話《愛麗絲夢遊仙境》為主題，打造超現實沉浸式藝術裝置，大型場景重現奇幻國度，觀眾可親身走入故事世界互動體驗。",
+      icon: "🐇"
+    },
+    {
+      id: 8,
+      name: "COMPUTEX 2026",
+      type: "科技",
+      region: "台北",
+      venue: "南港展覽館 / 台北世貿中心 / TICC",
+      startDate: "2026-06-03",
+      endDate: "2026-06-06",
+      desc: "全球頂尖 AI、AIoT 與新創科技展，吸引來自全球逾百個國家的廠商與買主參展，是亞太地區規模最大的 B2B 科技展覽，為全球科技生態系重要交流平台。",
+      icon: "💻"
+    },
+    {
+      id: 9,
+      name: "義大利佛羅倫斯國立考古博物館特展",
+      type: "藝術",
+      region: "台北",
+      venue: "國立歷史博物館",
+      startDate: "2026-06-18",
+      endDate: "2026-09-28",
+      desc: "義大利佛羅倫斯國立考古博物館珍藏首次來台，展出古希臘、伊特魯里亞與古羅馬時期珍貴文物，為台灣迄今規模最大的義大利考古文物展。",
+      icon: "🏛"
+    },
+    {
+      id: 10,
+      name: "伊藤潤二恐怖藝術展",
+      type: "動漫",
+      region: "台北",
+      venue: "松山文創園區 4 號倉庫",
+      startDate: "2026-06-19",
+      endDate: "2026-09-28",
+      desc: "知名日本恐怖漫畫家伊藤潤二授權特展，展出《漩渦》《富江》《人間椅子》等代表作原稿及沉浸裝置，並設置互動恐怖場景，帶來前所未有的視覺衝擊。",
+      icon: "🌀"
+    },
+    {
+      id: 11,
+      name: "2026 高雄國際茶、咖啡暨食品展",
+      type: "食品",
+      region: "高雄",
+      venue: "高雄展覽館",
+      startDate: "2026-08-07",
+      endDate: "2026-08-10",
+      desc: "南台灣最大食品飲料年度盛會，匯聚茶葉、精品咖啡、烘焙食材、健康食品等上百家廠商，每日上午 10 時至下午 6 時開放，最終日下午 5 時閉館。",
+      icon: "☕"
+    },
+    {
+      id: 12,
+      name: "2026 資訊月",
+      type: "科技",
+      region: "台北",
+      venue: "台北世貿一館",
+      startDate: "2026-11-12",
+      endDate: "2026-11-15",
+      desc: "台灣最重要的年度消費電子展，展示最新電腦、3C 產品、智慧家電與軟體解決方案，並提供超值購物優惠，吸引數十萬消費者與業者參與。",
+      icon: "🖥"
+    }
+  ];
+
+  const typeClass = {
+    "藝術": "art",
+    "科技": "tech",
+    "動漫": "anime",
+    "設計": "design",
+    "食品": "food",
+    "文化": "culture"
+  };
+
+  function getStatus(start, end) {
+    const s = new Date(start), e = new Date(end);
+    if (today > e) return { label: "已結束", cls: "status-ended" };
+    if (today >= s) return { label: "展覽中", cls: "status-ongoing" };
+    return { label: "即將開展", cls: "status-upcoming" };
+  }
+
+  function formatDate(d) {
+    const [y, m, day] = d.split("-");
+    return `${y}/${m}/${day}`;
+  }
+
+  function renderCards(list) {
+    const grid = document.getElementById("grid");
+    const badge = document.getElementById("count-badge");
+    badge.innerHTML = `共 <strong>${list.length}</strong> 筆`;
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="no-result">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <p>找不到符合條件的展覽，請嘗試其他搜尋條件。</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(ex => {
+      const tc = typeClass[ex.type] || "art";
+      const st = getStatus(ex.startDate, ex.endDate);
+      return `
+        <div class="card">
+          <div class="card-top bar-${tc}"></div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-title">${ex.icon} ${ex.name}</div>
+              <span class="badge type-${tc}">${ex.type}</span>
+            </div>
+            <p class="card-desc">${ex.desc}</p>
+            <div class="card-meta">
+              <div class="meta-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span><strong>${formatDate(ex.startDate)}</strong> － <strong>${formatDate(ex.endDate)}</strong>
+                  <span class="status-pill ${st.cls}">${st.label}</span>
+                </span>
+              </div>
+              <div class="meta-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span><strong>${ex.region}</strong> ｜ ${ex.venue}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function getFiltered() {
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const region = document.getElementById("region-filter").value;
+    const type = document.getElementById("type-filter").value;
+    const sort = document.getElementById("sort").value;
+
+    let list = exhibitions.filter(ex => {
+      const matchQ = !q || ex.name.toLowerCase().includes(q) || ex.venue.toLowerCase().includes(q) || ex.region.includes(q);
+      const matchR = !region || ex.region === region;
+      const matchT = !type || ex.type === type;
+      return matchQ && matchR && matchT;
+    });
+
+    if (sort === "date-asc") list.sort((a, b) => a.startDate.localeCompare(b.startDate));
+    else if (sort === "date-desc") list.sort((a, b) => b.startDate.localeCompare(a.startDate));
+    else list.sort((a, b) => a.name.localeCompare(b.name, "zh-TW"));
+
+    return list;
+  }
+
+  function update() { renderCards(getFiltered()); }
+
+  document.getElementById("search").addEventListener("input", update);
+  document.getElementById("region-filter").addEventListener("change", update);
+  document.getElementById("type-filter").addEventListener("change", update);
+  document.getElementById("sort").addEventListener("change", update);
+
+  // Initial render
+  document.getElementById("total-count").textContent = exhibitions.length;
+  update();
+</script>
+</body>
+</html>
